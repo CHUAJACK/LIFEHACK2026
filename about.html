@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-lume="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeo — the house</title>
+<meta name="description" content="How Lifeo's watches are drawn from geometry, what lume view does, and where the catalogue actually lives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23EEF0EE'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%231B2027' stroke-width='2'/%3E%3Cline x1='16' y1='16' x2='16' y2='7' stroke='%232F4B86' stroke-width='2.4'/%3E%3Cline x1='16' y1='16' x2='23' y2='19' stroke='%232F4B86' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <div data-chrome="masthead"></div>
+  <noscript>
+    <div class="wrap" style="padding-block:24px">
+      <p class="lede">This catalogue reads its watches from a database and draws them in the
+      browser, so it needs JavaScript switched on.</p>
+    </div>
+  </noscript>
+
+  <main id="main">
+    <section class="wrap about-hero" data-rail="The house">
+      <p class="eyebrow">Lifeo — a fictional house of measured instruments</p>
+      <h1 class="display">A catalogue where the picture and the spec sheet cannot disagree.</h1>
+      <p class="lede" style="margin-top:24px">Lifeo does not exist. The six collections, the
+      twenty-four references, the calibres and the prices were all invented for this site. What is
+      not invented is how it works: there is a real database behind it, a real API in front of that,
+      and every watch you have seen was drawn on the spot out of five kinds of shape.</p>
+    </section>
+
+    <section class="section" data-rail="Drawing" id="drawing">
+      <div class="wrap">
+        <div class="thesis-grid">
+          <div>
+            <p class="eyebrow">How a watch gets drawn</p>
+            <h2>Circle, rect, line, polygon, arc.</h2>
+            <div class="demo-pair" data-demo></div>
+          </div>
+          <div class="prose">
+            <p>There are no images on this site. Every watch is assembled at load time from a single
+            row of the <code>dial_params</code> table, in twelve layers: strap, lugs, case, bezel,
+            dial, movement, chapter ring, hour markers, registers, date aperture, hands, crown.</p>
+            <p>Each layer is one shape repeated. The chapter ring is sixty <code>&lt;line&gt;</code>
+            elements at six degrees apart, every fifth one longer. A guilloché dial is sixteen
+            concentric <code>&lt;circle&gt;</code> elements alternating light and dark. A coin-edge
+            bezel is seventy-two short radial lines. The gear train in a Nocturne is circles with
+            radial spokes and short teeth around the rim.</p>
+            <p>Because it is geometry rather than artwork, the same function draws a 74-pixel
+            thumbnail in your bag and a 360-pixel dial on a product page, and both stay sharp.</p>
+            <h3>The hands are real elements</h3>
+            <p>One <code>requestAnimationFrame</code> loop rotates every hand on the page against
+            your system clock. Dials scrolled out of view are dropped from the loop, and the loop
+            stops entirely when the tab is hidden. If your system asks for reduced motion, the
+            hands arrive at the current time without the opening sweep and the seconds hand steps
+            instead of gliding.</p>
+            <p>The step size is not a style setting. It is
+            <code>dial_params.ticks_per_second</code>, derived from the calibre's beat rate — six
+            for a 21,600 vph movement, eight for 28,800, one for the quartz Bivouac.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-rail="Lume view" id="lume">
+      <div class="wrap">
+        <div class="thesis-grid">
+          <div>
+            <p class="eyebrow">The moon in the header</p>
+            <h2>Lume view is the dark theme, but it is doing a real job.</h2>
+            <div class="demo-pair" data-lume-demo></div>
+          </div>
+          <div class="prose">
+            <p>Luminous material on a watch is charged by light and released in the dark. Switching
+            this site to lume view puts the whole page in a dark room: the dial plates go black, the
+            printing drops back to a fifth of its opacity, and the luminous layer — a duplicate of
+            the markers and hands, drawn once wide and soft and once solid — comes up.</p>
+            <p>It is worth trying on a few specific references. The
+            <a href="watch.html?id=snd-04">Sounder Ghost</a> has luminous material across the whole
+            dial rather than on the markers, so it inverts: the face lights and the markers go dark.
+            The <a href="watch.html?id=biv-04">Bivouac Blackout</a> has no printing at all and only
+            becomes readable once the lights are off. The
+            <a href="watch.html?id=mer-04">Meridian Noir</a> has no luminous material anywhere, so it
+            simply stays dark — which is exactly what a lacquer dress dial does.</p>
+            <p>Your choice is remembered, so it follows you from page to page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-rail="The data" id="data">
+      <div class="wrap">
+        <div class="thesis-grid">
+          <div>
+            <p class="eyebrow">Where the catalogue lives</p>
+            <h2>One SQLite file, five tables, and no build step.</h2>
+          </div>
+          <div class="prose">
+            <p>The catalogue is <code>db/lifeo.db</code>, built by <code>db/seed.py</code> from
+            <code>db/schema.sql</code>. Five tables: <code>collections</code>, <code>watches</code>,
+            <code>specs</code>, <code>straps</code> and <code>dial_params</code>. Specs are typed
+            columns rather than free text, which is what lets the case-size filter and the compare
+            matrix work on numbers instead of on strings.</p>
+            <p><code>server.py</code> serves the pages and answers <code>/api/*</code> using nothing
+            but the Python standard library. Every filter control in the catalogue becomes a query
+            parameter, every query parameter becomes a bound value in a prepared statement, and the
+            sort order maps through a fixed whitelist — so nothing you type reaches the SQL text.</p>
+            <h3>Try it directly</h3>
+            <ul>
+              <li><code>/api/collections</code> — the six collections with counts and price ranges</li>
+              <li><code>/api/watches?collection=sounder&amp;sort=price-desc</code> — one collection, ordered</li>
+              <li><code>/api/watches/mer-01</code> — one reference with its specs, straps and dial</li>
+              <li><code>/api/compare?ids=snd-02,biv-01</code> — the rows behind the compare matrix</li>
+            </ul>
+            <p>The bag is the one thing that is not in the database. It lives in
+            <code>localStorage</code>, because it belongs to your browser rather than to the house.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-chrome="footer"></div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/watch-svg.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>

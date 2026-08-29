@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-lume="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeo — measured instruments</title>
+<meta name="description" content="Lifeo is a fictional watch house. Six collections, twenty-four references, every dial drawn from geometric shapes and wired to your system clock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23EEF0EE'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%231B2027' stroke-width='2'/%3E%3Cline x1='16' y1='16' x2='16' y2='7' stroke='%232F4B86' stroke-width='2.4'/%3E%3Cline x1='16' y1='16' x2='23' y2='19' stroke='%232F4B86' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <div data-chrome="masthead"></div>
+  <noscript>
+    <div class="wrap" style="padding-block:24px">
+      <p class="lede">This catalogue reads its watches from a database and draws them in the
+      browser, so it needs JavaScript switched on.</p>
+    </div>
+  </noscript>
+
+  <main id="main">
+    <section class="hero" data-rail="Opening">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-dial" data-hero-dial>
+            <div class="skeleton" style="width:min(340px,60vw);aspect-ratio:200/264"></div>
+          </div>
+          <div>
+            <p class="eyebrow">Lifeo — a fictional house of measured instruments</p>
+            <h1>Every watch on this page is <em>running</em>.</h1>
+            <p class="lede">Not photographs. Twenty-four references drawn from circles, rectangles,
+            lines and polygons, each one wired to your system clock. The mechanical calibres sweep
+            at their stated beat rate and the quartz one steps once a second — put them side by
+            side and you can see which is which.</p>
+            <div class="btn-row">
+              <a class="btn" href="collections.html">See the collections</a>
+              <button class="btn" data-variant="ghost" type="button" data-lume-toggle>Turn the lights off</button>
+            </div>
+            <div class="hero-meta">
+              <div>
+                <span class="eyebrow">Drawn from</span>
+                <strong>circle · rect · line · polygon · arc</strong>
+              </div>
+              <div>
+                <span class="eyebrow">Catalogue</span>
+                <strong>6 collections · 24 references</strong>
+              </div>
+              <div>
+                <span class="eyebrow">Read from</span>
+                <strong>SQLite, over /api</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-rail="Collections">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Six types, four references each</p>
+            <h2>What the house makes</h2>
+          </div>
+          <a href="collections.html">All twenty-four references &rarr;</a>
+        </div>
+        <div class="grid g-3" data-tiles>
+          <div class="skeleton" style="height:340px"></div>
+          <div class="skeleton" style="height:340px"></div>
+          <div class="skeleton" style="height:340px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-rail="The wall">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">One reference per collection, six time zones, all live</p>
+            <h2>The wall</h2>
+          </div>
+          <p class="lede" style="max-width:34ch">Watch the seconds hands. Five of these sweep in
+          eighths of a second. The Bivouac steps once, cleanly, because it is quartz.</p>
+        </div>
+        <div class="wall" data-wall></div>
+      </div>
+    </section>
+
+    <section class="section" data-rail="The house">
+      <div class="wrap">
+        <div class="thesis-grid">
+          <div>
+            <p class="eyebrow">Why it is built this way</p>
+            <h2>The illustration and the spec sheet come from the same row.</h2>
+          </div>
+          <div>
+            <p>A watch photograph and a watch specification are usually two separate assets that
+            drift apart. Here they cannot. The case diameter that appears on the spec sheet is the
+            number the renderer uses to size the case against a wrist, and the beat rate printed
+            under the calibre is the number that decides how many times a second the hand moves.</p>
+            <p>Change a column in the database and the picture changes with it. That is the whole
+            argument for drawing watches out of geometry instead of photographing them.</p>
+            <p><a href="about.html">How these are drawn, and where the data lives &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-chrome="footer"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/watch-svg.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

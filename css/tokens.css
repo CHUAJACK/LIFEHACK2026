@@ -1,0 +1,89 @@
+/* Lifeo design tokens.
+   Every colour here is taken from a real movement: enamel dial white, heat-blued
+   steel, brass plates, ruby bearings, and the green of luminous material. */
+
+:root {
+  /* surface */
+  --porcelain: #EEF0EE;   /* page ground - cool enamel white, not cream */
+  --dial:      #FBFBFA;   /* card and dial faces, a shade brighter than the ground */
+  --rule:      #CFD3D0;   /* hairlines */
+  --rule-soft: #DFE2DF;
+
+  /* ink */
+  --graphite:  #1B2027;
+  --graphite-2:#4A5158;   /* secondary text */
+  --graphite-3:#767D84;   /* captions, disabled */
+
+  /* accents */
+  --blued:     #2F4B86;   /* heat-blued steel: links, active state, hour hands */
+  --blued-dim: #7C90B6;
+  --brass:     #A98442;   /* movement brass: prices, gilt marks */
+  --ruby:      #8E2C31;   /* jewel red: limited-run tags and jewel dots only */
+
+  /* the night pair */
+  --night:     #0E1622;
+  --lume:      #8FE3C4;
+
+  /* type */
+  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Azeret Mono", "SFMono-Regular", Consolas, monospace;
+
+  --t--2: 0.6875rem;  /* 11px - tick labels, eyebrows */
+  --t--1: 0.8125rem;  /* 13px - captions, specs */
+  --t-0:  0.9375rem;  /* 15px - body */
+  --t-1:  1.0625rem;
+  --t-2:  1.375rem;
+  --t-3:  clamp(1.75rem, 3.2vw, 2.5rem);
+  --t-4:  clamp(2.5rem, 5.5vw, 4rem);
+  --t-5:  clamp(3rem, 7.6vw, 6.5rem);   /* hero only */
+
+  /* space - 4px base */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+
+  --rail: 60px;              /* width of the tick rail */
+  --page: 1320px;            /* content max width */
+  --gutter: clamp(16px, 4vw, 48px);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* Lume view: the page drops into a dark room and the luminous material lights up.
+   It is the dark theme, but motivated by the subject rather than bolted on. */
+:root[data-lume="on"] {
+  --porcelain: var(--night);
+  --dial:      #131E2C;
+  --rule:      #24344A;
+  --rule-soft: #1B2939;
+  --graphite:  #C6D6E2;
+  --graphite-2:#8FA3B6;
+  --graphite-3:#66798C;
+  --blued:     #7FA6E8;
+  --blued-dim: #46628F;
+  --brass:     #C9A468;
+  --ruby:      #C4585C;
+  color-scheme: dark;
+}
+
+/* Watch illustration layers. The renderer only tags elements; the switching
+   between daylight and lume view happens entirely here. */
+.w-dim      { transition: opacity 420ms var(--ease); }
+.w-lume     { opacity: 0; transition: opacity 420ms var(--ease); }
+.w-bloom    { opacity: 0; transition: opacity 420ms var(--ease); }
+.w-nightmask{ opacity: 0; transition: opacity 420ms var(--ease); }
+.w-fulllume { opacity: 0; transition: opacity 420ms var(--ease); }
+
+:root[data-lume="on"] .w-dim       { opacity: 0.22; }
+:root[data-lume="on"] .w-lume      { opacity: 1; }
+:root[data-lume="on"] .w-bloom     { opacity: 0.3; }
+:root[data-lume="on"] .w-nightmask { opacity: 0.88; }
+:root[data-lume="on"] .w-fulllume  { opacity: 1; }
+:root[data-lume="on"] .w-case      { opacity: 0.55; transition: opacity 420ms var(--ease); }
+:root[data-lume="on"] .w-strap     { opacity: 0.4; transition: opacity 420ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .w-dim, .w-lume, .w-bloom, .w-nightmask, .w-fulllume { transition: none; }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-lume="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeo — every reference</title>
+<meta name="description" content="All twenty-four Lifeo references, filterable by collection, price, case size and movement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Azeret+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23EEF0EE'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%231B2027' stroke-width='2'/%3E%3Cline x1='16' y1='16' x2='16' y2='7' stroke='%232F4B86' stroke-width='2.4'/%3E%3Cline x1='16' y1='16' x2='23' y2='19' stroke='%232F4B86' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <div data-chrome="masthead"></div>
+  <noscript>
+    <div class="wrap" style="padding-block:24px">
+      <p class="lede">This catalogue reads its watches from a database and draws them in the
+      browser, so it needs JavaScript switched on.</p>
+    </div>
+  </noscript>
+
+  <main id="main">
+    <section class="wrap" data-rail="Catalogue">
+      <div class="catalog-head">
+        <p class="eyebrow">Twenty-four references, six collections</p>
+        <h1 class="display">Every watch the house makes</h1>
+        <p class="lede">Filter it down. Every control below runs as SQL against the catalogue, so
+        what you see is what the database returns — not a list trimmed in the browser.</p>
+      </div>
+
+      <form class="filters" data-filters aria-label="Filter the catalogue">
+        <div class="field">
+          <span class="eyebrow" id="lab-collection">Collection</span>
+          <div class="chips" role="group" aria-labelledby="lab-collection" data-collection-chips></div>
+        </div>
+        <div class="field">
+          <span class="eyebrow" id="lab-movement">Movement</span>
+          <div class="chips" role="group" aria-labelledby="lab-movement">
+            <button class="chip" type="button" data-movement="mechanical" aria-pressed="false">Mechanical</button>
+            <button class="chip" type="button" data-movement="quartz" aria-pressed="false">Quartz</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="eyebrow" for="f-size">Case size</label>
+          <select id="f-size" data-size>
+            <option value="">Any</option>
+            <option value="0-37">37 mm and under</option>
+            <option value="38-40">38 to 40 mm</option>
+            <option value="41-99">41 mm and over</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="eyebrow" for="f-price">Up to <span data-price-label>any price</span></label>
+          <input id="f-price" type="range" data-price min="0" max="100" value="100" step="1">
+        </div>
+        <div class="field">
+          <label class="eyebrow" for="f-q">Search</label>
+          <input id="f-q" type="search" data-q placeholder="Name, reference, calibre" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="eyebrow" for="f-sort">Sort by</label>
+          <select id="f-sort" data-sort>
+            <option value="featured">House order</option>
+            <option value="price-asc">Price, low first</option>
+            <option value="price-desc">Price, high first</option>
+            <option value="size-asc">Case size, small first</option>
+            <option value="size-desc">Case size, large first</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="result-bar">
+        <p class="eyebrow" data-count aria-live="polite">Loading the catalogue…</p>
+        <button class="link-btn" type="button" data-reset hidden>Clear every filter</button>
+      </div>
+
+      <div class="grid g-4" data-results></div>
+
+      <div class="compare-tray" data-tray data-show="false">
+        <p data-tray-count>2 picked</p>
+        <a class="btn" href="compare.html" data-tray-go>Compare them</a>
+        <button class="btn" data-variant="ghost" type="button" data-tray-clear>Clear</button>
+      </div>
+    </section>
+  </main>
+  <div data-chrome="footer"></div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/watch-svg.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/catalog.js"></script>
+</body>
+</html>
